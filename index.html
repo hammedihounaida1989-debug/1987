@@ -1,0 +1,228 @@
+import React from "react";
+
+export default function PrimarySchoolPlatform() {
+  const folders = [
+    {
+      title: "السنة الأولى",
+      subjects: [
+        "القراءة",
+        "الرياضيات",
+        "الإيقاظ العلمي",
+        "التربية الإسلامية",
+      ],
+    },
+    {
+      title: "السنة الثانية",
+      subjects: [
+        "القراءة",
+        "الرياضيات",
+        "الإيقاظ العلمي",
+        "التربية الإسلامية",
+      ],
+    },
+    {
+      title: "السنة الثالثة",
+      subjects: [
+        "القراءة",
+        "الرياضيات",
+        "الإيقاظ العلمي",
+        "التربية الإسلامية",
+        "الفرنسية",
+      ],
+    },
+    {
+      title: "السنة الرابعة",
+      subjects: [
+        "القراءة",
+        "الرياضيات",
+        "الإيقاظ العلمي",
+        "التربية الإسلامية",
+        "الفرنسية",
+      ],
+    },
+    {
+      title: "السنة الخامسة",
+      subjects: [
+        "القراءة",
+        "الرياضيات",
+        "الإيقاظ العلمي",
+        "التربية الإسلامية",
+        "الفرنسية",
+        "الإنقليزية",
+      ],
+    },
+    {
+      title: "السنة السادسة",
+      subjects: [
+        "القراءة",
+        "الرياضيات",
+        "الإيقاظ العلمي",
+        "التربية الإسلامية",
+        "الفرنسية",
+        "الإنقليزية",
+      ],
+    },
+  ];
+
+  const [selectedFolder, setSelectedFolder] = React.useState(folders[0]);
+
+  return (
+    <div className="min-h-screen bg-[#f5f7fb]" dir="rtl">
+      <div className="grid grid-cols-1 lg:grid-cols-[320px_1fr] min-h-screen">
+        <aside className="bg-white border-l border-gray-100 p-6 flex flex-col justify-between shadow-sm">
+          <div>
+            <div className="flex flex-col items-center text-center mb-10">
+              <img
+                src="https://via.placeholder.com/300x300.png?text=Najm+Eddine"
+                alt="شعار المنصة"
+                className="w-56 mb-4"
+              />
+            </div>
+
+            <div className="space-y-4">
+              {[
+                "الرئيسية",
+                "المستويات",
+                "المواد",
+                "الملفات المرفوعة",
+                "المفضلة",
+                "الإعدادات",
+              ].map((item, index) => (
+                <button
+                  key={index}
+                  className={`w-full flex items-center justify-between px-5 py-4 rounded-2xl text-xl font-bold transition-all ${
+                    index === 0
+                      ? "bg-blue-50 text-blue-600"
+                      : "text-gray-700 hover:bg-gray-100"
+                  }`}
+                >
+                  <span>{item}</span>
+                  <span>
+                    {index === 0
+                      ? "🏠"
+                      : index === 1
+                      ? "🎓"
+                      : index === 2
+                      ? "📚"
+                      : index === 3
+                      ? "📁"
+                      : index === 4
+                      ? "⭐"
+                      : "⚙️"}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="bg-[#f7f9fc] rounded-3xl p-6 text-center text-gray-600 leading-9 text-lg">
+            التعليم هو مفتاح المستقبل.<br />
+            استثمر في نفسك... استثمر في علمك.
+          </div>
+        </aside>
+
+        <main className="p-6 lg:p-10">
+          <header className="bg-white rounded-[35px] p-8 shadow-sm border border-gray-100 mb-8">
+            <div className="flex flex-col lg:flex-row items-center justify-between gap-6">
+              <div className="w-16"></div>
+
+              <div className="text-center">
+                <h1 className="text-5xl font-extrabold text-[#0c2577] mb-3">
+                  المنصة التعليمية
+                </h1>
+                <p className="text-2xl text-gray-500">
+                  تعلم بسهولة، وارتق بثقة
+                </p>
+              </div>
+
+              <div className="text-4xl">🔔</div>
+            </div>
+          </header>
+
+          <section className="bg-white rounded-[35px] p-6 shadow-sm border border-gray-100 mb-8 overflow-x-auto">
+            <div className="flex gap-4 min-w-max">
+              {folders.map((folder, index) => (
+                <button
+                  key={index}
+                  onClick={() => setSelectedFolder(folder)}
+                  className={`px-8 py-4 rounded-2xl text-2xl font-bold transition-all ${
+                    selectedFolder.title === folder.title
+                      ? "bg-[#0c2577] text-white"
+                      : "bg-[#f3f5fa] text-[#0c2577] hover:bg-blue-100"
+                  }`}
+                >
+                  {folder.title}
+                </button>
+              ))}
+            </div>
+          </section>
+
+          <section className="bg-white rounded-[35px] p-8 shadow-sm border border-gray-100">
+            <div className="flex flex-col lg:flex-row items-center justify-between gap-8 mb-10">
+              <div>
+                <h2 className="text-5xl font-extrabold text-[#0c2577] mb-4">
+                  {selectedFolder.title}
+                </h2>
+
+                <p className="text-2xl text-gray-500">
+                  اختر المادة التي تريد عرض ملفاتها
+                </p>
+              </div>
+
+              <div className="text-8xl">🎒</div>
+            </div>
+
+            <section className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
+              {selectedFolder.subjects.map((subject, index) => (
+                <div
+                  key={index}
+                  className="border border-gray-100 rounded-[30px] p-8 bg-white shadow-sm hover:shadow-lg transition-all"
+                >
+                  <div className="flex items-center justify-between mb-6">
+                    <div>
+                      <h2 className="text-4xl font-bold text-[#0c2577] mb-3">
+                        {subject}
+                      </h2>
+
+                      <p className="text-gray-500 text-lg">
+                        ملفات وموارد خاصة بمادة {subject}
+                      </p>
+                    </div>
+
+                    <div className="w-28 h-28 rounded-[30px] bg-[#f3f7ff] flex items-center justify-center text-6xl">
+                      {index === 0
+                        ? "📖"
+                        : index === 1
+                        ? "➕"
+                        : index === 2
+                        ? "🧪"
+                        : index === 3
+                        ? "🕌"
+                        : index === 4
+                        ? "🇫🇷"
+                        : "🇬🇧"}
+                    </div>
+                  </div>
+
+                  <div className="flex gap-4 mt-8">
+                    <button className="flex-1 border-2 border-green-400 text-green-600 text-xl font-bold rounded-2xl py-4 hover:bg-green-50 transition-all">
+                      📥 تحميل الملفات
+                    </button>
+
+                    <button className="flex-1 border-2 border-blue-400 text-blue-600 text-xl font-bold rounded-2xl py-4 hover:bg-blue-50 transition-all">
+                      📤 رفع الملفات
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </section>
+          </section>
+        </main>
+      </div>
+
+      <footer className="mt-12 text-center text-gray-500 text-lg">
+        © 2026 منصة المدرسة الابتدائية - جميع الحقوق محفوظة
+      </footer>
+    </div>
+  );
+}
